@@ -1,7 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SERVICE_AREA_TOWNS, COMPANY_NAME, COMPANY_TAGLINE, COMPANY_PHONE, COMPANY_FOUNDED } from "@/lib/constants";
+
+const SITE_URL = "https://hvac-prototype-website-final.vercel.app";
+const META_TITLE = "Ironclad Heating & Air | Emergency HVAC Repair, Greater Boston";
+const META_DESCRIPTION =
+  "Emergency HVAC repair across Greater Boston. Licensed, insured, and family-owned since 2009. Live phone dispatch, fast on-site arrival, no voicemail ever.";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -18,27 +23,42 @@ const ibmPlexSans = IBM_Plex_Sans({
 });
 import "./globals.css";
 
-// metadataBase is required for OG/Twitter image URLs to resolve correctly.
-// Replace with the real production URL before deploying.
+// metadataBase is required for OG/Twitter image URLs (including the file-convention
+// opengraph-image/twitter-image routes) to resolve to absolute URLs.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ironcladhvac.com"),
-  title: `${COMPANY_NAME} | Emergency HVAC Repair — Greater Boston`,
-  description:
-    "Ironclad Heating & Air provides emergency HVAC repair across Greater Boston. Licensed, insured, family-owned since 2009. Mon–Sat, 7 AM–7 PM.",
+  metadataBase: new URL(SITE_URL),
+  title: META_TITLE,
+  description: META_DESCRIPTION,
+  keywords: [
+    "emergency HVAC repair",
+    "AC repair",
+    "furnace repair",
+    "HVAC repair Greater Boston",
+    ...SERVICE_AREA_TOWNS.map((town) => `${town} HVAC repair`),
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: `${COMPANY_NAME} | Emergency HVAC Repair`,
-    description:
-      "Emergency HVAC repair across Greater Boston. Licensed, insured, and on-site fast.",
-    type: "website",
-    locale: "en_US",
+    title: META_TITLE,
+    description: META_DESCRIPTION,
+    url: SITE_URL,
     siteName: COMPANY_NAME,
+    images: ["/opengraph-image"],
+    locale: "en_US",
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${COMPANY_NAME} | Emergency HVAC Repair`,
-    description:
-      "Emergency HVAC repair across Greater Boston. Licensed, insured, and on-site fast.",
+    title: META_TITLE,
+    description: META_DESCRIPTION,
+    images: ["/twitter-image"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0F2D4C",
 };
 
 const jsonLd = {
